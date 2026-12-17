@@ -1,0 +1,22 @@
+import socket
+
+s = socket.socket()
+s.bind(("127.0.0.1", 5000))
+s.listen(1)
+
+print("Server waiting...")
+
+c, addr = s.accept()
+
+name = c.recv(1024).decode()
+
+try:
+    f = open(name, "rb")
+    data = f.read()
+    c.sendall(data)
+    f.close()
+except:
+    c.sendall(b"File not found")
+
+c.close()
+s.close()

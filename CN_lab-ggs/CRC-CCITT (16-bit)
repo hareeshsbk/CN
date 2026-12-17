@@ -1,0 +1,32 @@
+def crc(data):
+    divisor = "10001000000100001"
+    data = list(data)
+
+    for i in range(len(data) - 16):
+        if data[i] == '1':
+            for j in range(17):
+                data[i+j] = str(int(data[i+j]) ^ int(divisor[j]))
+
+    return ''.join(data[-16:])
+
+
+data = input("Enter data bits: ")
+
+rem = crc(data + "0"*16)
+code = data + rem
+
+print("CRC:", rem)
+print("Transmitted data:", code)
+
+received = input("Enter received data (Enter for original): ")
+
+if received == "":
+    received = code
+
+if len(received) >= 17 and all(b in "01" for b in received):
+    if crc(received) == "0"*16:
+        print("No error detected")
+    else:
+        print("Error detected")
+else:
+    print("Invalid received data")

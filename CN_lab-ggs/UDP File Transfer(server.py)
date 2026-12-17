@@ -1,0 +1,16 @@
+import socket
+
+s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+s.bind(("127.0.0.1", 5001))
+
+name, addr = s.recvfrom(1024)
+
+try:
+    f = open(name.decode(), "rb")
+    data = f.read()
+    f.close()
+except:
+    data = b"File not found"
+
+s.sendto(data, addr)
+s.close()
